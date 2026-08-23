@@ -1,6 +1,6 @@
 import React from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, Bot, FileText, Settings, LogOut, Zap } from 'lucide-react'
+import { LayoutDashboard, Bot, Settings, LogOut, Zap } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 
 const NAV_ITEMS = [
@@ -32,10 +32,10 @@ export default function Sidebar({ onClose }) {
   const { logout } = useAuth()
   const navigate = useNavigate()
 
-  const handleLogout = () => {
-    logout()
-    navigate('/login')
+  const handleLogout = async () => {
     if (onClose) onClose()
+    await logout()
+    navigate('/login')
   }
 
   return (

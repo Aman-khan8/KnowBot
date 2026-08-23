@@ -1,13 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import {
-  Plus,
-  Bot,
-  FileText,
-  Settings,
-  Trash2,
-  Clock,
-} from 'lucide-react'
+import { Plus, Bot, FileText, Settings, Trash2, Clock } from 'lucide-react'
 import { getAllBots, deleteBot } from '../services/botService'
 import { useToast } from '../context/ToastContext'
 import Button from '../components/ui/Button'
@@ -39,7 +32,7 @@ function DeleteBotModal({ bot, onClose, onDeleted }) {
 
   return (
     <Modal title="Delete bot?" onClose={onClose}>
-      <p className="text-sm text-[#A1A1AA] mb-2">
+      <p className="text-sm text-[#A1A1AA] mb-1">
         This will permanently remove{' '}
         <span className="text-[#F5F5F5] font-medium">{bot.name}</span> and all its
         associated documents and knowledge chunks.
@@ -68,47 +61,55 @@ function BotRow({ bot, onDelete, onManage, onEdit }) {
     : '—'
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center gap-3 px-5 py-4 border-b border-[#202024] last:border-b-0 hover:bg-[#161619]/50 transition-colors">
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2">
-          <p className="text-[14px] font-medium text-[#F5F5F5] truncate">{bot.name}</p>
-          {bot.business_name && (
-            <span className="text-[11px] text-[#F43F8C] bg-[#F43F8C]/10 border border-[#F43F8C]/20 px-2 py-0.5 rounded-[6px] shrink-0">
-              {bot.business_name}
-            </span>
+    <div className="flex flex-col sm:flex-row sm:items-center gap-3 px-5 py-4 border-b border-[#202024] last:border-b-0 hover:bg-[#1C1C20]/40 transition-colors">
+      {/* Bot icon + info */}
+      <div className="flex items-center gap-3 flex-1 min-w-0">
+        <div className="w-8 h-8 rounded-[8px] bg-[#1C1C20] border border-[#2A2A2F] flex items-center justify-center shrink-0">
+          <Bot size={15} className="text-[#71717A]" />
+        </div>
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <p className="text-[14px] font-medium text-[#F5F5F5] truncate">{bot.name}</p>
+            {bot.business_name && (
+              <span className="text-[11px] text-[#F43F8C] bg-[#F43F8C]/10 border border-[#F43F8C]/20 px-2 py-0.5 rounded-[6px] shrink-0">
+                {bot.business_name}
+              </span>
+            )}
+          </div>
+          {bot.description && (
+            <p className="text-xs text-[#71717A] mt-0.5 truncate max-w-sm">
+              {bot.description}
+            </p>
           )}
         </div>
-        {bot.description && (
-          <p className="text-sm text-[#71717A] mt-0.5 truncate max-w-md">
-            {bot.description}
-          </p>
-        )}
       </div>
+
       <div className="flex items-center gap-1.5 text-xs text-[#71717A] shrink-0">
-        <Clock size={12} />
+        <Clock size={11} />
         {created}
       </div>
+
       <div className="flex items-center gap-1 shrink-0">
         <button
           onClick={() => onManage(bot)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-sm text-[#A1A1AA] hover:text-[#F5F5F5] hover:bg-[#1C1C20] transition-colors"
           title="Manage documents"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-sm text-[#A1A1AA] hover:text-[#F5F5F5] hover:bg-[#1C1C20] transition-colors"
         >
           <FileText size={14} />
           <span className="hidden sm:inline">Documents</span>
         </button>
         <button
           onClick={() => onEdit(bot)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-sm text-[#A1A1AA] hover:text-[#F5F5F5] hover:bg-[#1C1C20] transition-colors"
           title="Edit bot"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-sm text-[#A1A1AA] hover:text-[#F5F5F5] hover:bg-[#1C1C20] transition-colors"
         >
           <Settings size={14} />
           <span className="hidden sm:inline">Settings</span>
         </button>
         <button
           onClick={() => onDelete(bot)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-sm text-[#71717A] hover:text-[#F87171] hover:bg-[#F87171]/10 transition-colors"
           title="Delete bot"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-sm text-[#71717A] hover:text-[#F87171] hover:bg-[#F87171]/10 transition-colors"
         >
           <Trash2 size={14} />
         </button>
@@ -125,17 +126,10 @@ export default function BotsPage() {
   const [botToDelete, setBotToDelete] = useState(null)
 
   useEffect(() => {
-    const fetchBots = async () => {
-      try {
-        const res = await getAllBots()
-        setBots(res.data || [])
-      } catch (err) {
-        setError(err.message)
-      } finally {
-        setLoading(false)
-      }
-    }
-    fetchBots()
+    getAllBots()
+      .then((res) => setBots(res.data || []))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false))
   }, [])
 
   const handleDeleted = (deletedId) => {
@@ -158,6 +152,15 @@ export default function BotsPage() {
       {error && <ErrorMessage message={error} />}
 
       <div className="bg-[#161619] border border-[#2A2A2F] rounded-[10px] overflow-hidden">
+        {/* Column headers */}
+        {!loading && bots.length > 0 && (
+          <div className="hidden sm:flex items-center gap-3 px-5 py-2.5 border-b border-[#202024]">
+            <p className="text-xs font-medium text-[#71717A] flex-1">Bot</p>
+            <p className="text-xs font-medium text-[#71717A] w-28 text-right">Created</p>
+            <p className="text-xs font-medium text-[#71717A] w-48 text-right">Actions</p>
+          </div>
+        )}
+
         {loading ? (
           <>
             <SkeletonRow />

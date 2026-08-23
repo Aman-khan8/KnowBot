@@ -1,13 +1,8 @@
 import React, { createContext, useContext, useState } from 'react'
+import { logoutRequest } from '../services/authService'
 
 const AuthContext = createContext(null)
 
-/**
- * Stores the user object as returned by the backend:
- * login response: data.user = { id }
- * signup response: data.user = { id, name, email }
- * We store whatever the backend returns without transformation.
- */
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     try {
@@ -27,11 +22,14 @@ export function AuthProvider({ children }) {
     }
   }
 
-  const logout = () => {
+  // Calls POST /api/users/logout to clear the httpOnly cookie, then clears local state
+  const logout = async () => {
+    try {
+      await logoutRequest()
+    } catch {
+      // Proceed with local logout even if request fails
+    }
     saveUser(null)
-    // The httpOnly cookie lives on the backend side; clearing local state
-    // is enough to "log out" from the frontend perspective.
-    // A real /logout endpoint could clear the cookie server-side.
   }
 
   return (

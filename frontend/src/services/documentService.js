@@ -6,8 +6,7 @@ import api from './api'
  * Response data: array of { id, bot_id, file_name }
  */
 export const getDocuments = async (botId) => {
-  
-  const res = await api.get('/files/getdocuments', {params:{ botId }})
+  const res = await api.get('/files/getdocuments', { params: { botId } })
   return res.data
 }
 

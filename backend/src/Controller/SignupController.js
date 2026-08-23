@@ -7,7 +7,7 @@ const signUp = async (req, res) => {
   try {
 
     const { name, email, password } = req.body;
-    console.log(name, email, password)
+    
     
     const alreadyExit = await pool.query("SELECT id from users WHERE email =$1",[email]);
     if (alreadyExit.rows.length > 0) {
