@@ -18,7 +18,7 @@ app.use(cors({
 }));
 
 
-
+pool.connect()
 app.use(express.json());
 app.use(cookieParser())
 
