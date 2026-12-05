@@ -62,7 +62,7 @@ const uploadFile=async(req,res)=>{
         return res.status(400).json(new ApiResponse(
                 400,"error",err.message,null
             ))
-    }
+    } 
 } 
 
 
