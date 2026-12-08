@@ -1,5 +1,5 @@
 import express from "express"
-import dotenv from "dotenv/config"
+import "dotenv/config";
 import cors from "cors"
 import { fileURLToPath } from "node:url";
 import pool from "./src/Config/DBConfig.js";

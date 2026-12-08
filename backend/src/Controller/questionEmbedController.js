@@ -87,7 +87,7 @@ const QuestionEmbed = async (req, res) => {
     }
 
     const context = rows.map((row) => {
-        console.log(row)
+      
         return row.chunk_text}).join("\n\n");
     let answer = await createAnswer(context, question, history);
 
